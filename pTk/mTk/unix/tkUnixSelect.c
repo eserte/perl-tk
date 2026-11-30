@@ -367,7 +367,8 @@ TkSelPropProc(eventPtr)
 	    ((char *) buffer)[numItems] = 0;
 
 	    errorHandler = Tk_CreateErrorHandler(eventPtr->xproperty.display,
-		    -1, -1, -1, (int (*)()) NULL, (ClientData) NULL);
+		    -1, -1, -1, NULL, NULL);
+
 	    /*
 	     * Encode the data using the proper format for each type.
 	     */
@@ -871,8 +872,8 @@ ConvertSelection(winPtr, eventPtr)
     ThreadSpecificData *tsdPtr = (ThreadSpecificData *)
 	    Tcl_GetThreadData(&dataKey, sizeof(ThreadSpecificData));
 
-    errorHandler = Tk_CreateErrorHandler(eventPtr->display, -1, -1,-1,
-	    (int (*)()) NULL, (ClientData) NULL);
+    errorHandler = Tk_CreateErrorHandler(eventPtr->display, -1, -1,
+	    -1, NULL, NULL);
 
     /*
      * Initialize the reply event.
@@ -1149,7 +1150,7 @@ ConvertSelection(winPtr, eventPtr)
 	Tcl_DeleteTimerHandler(incr.timeout);
 	/* winPtr may have been destroyed now */
 	errorHandler = Tk_CreateErrorHandler(reply.display,
-		-1, -1,-1, (int (*)()) NULL, (ClientData) NULL);
+		-1, -1, -1, NULL, NULL);
 	XSelectInput(reply.display, reply.requestor, 0L);
 	Tk_DeleteErrorHandler(errorHandler);
 	if (tsdPtr->pendingIncrs == &incr) {
