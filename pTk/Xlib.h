@@ -20,7 +20,13 @@ extern Pixmap XCreateBitmapFromData  _ANSI_ARGS_((Display *, Drawable, const cha
 extern Window XCreateWindow  _ANSI_ARGS_((Display *, Window, int, int, unsigned int, unsigned int, unsigned int, int, unsigned int, Visual *, long unsigned int, XSetWindowAttributes *));
 extern Atom *XListProperties  _ANSI_ARGS_((Display *, Window, int *));
 extern XHostAddress *XListHosts  _ANSI_ARGS_((Display *, int *, int *));
+#if !NeedWidePrototypes
+extern KeySym XKeycodeToKeysym  _ANSI_ARGS_((Display *, KeyCode, int));
+#endif
+/* mkVFunc does not support using #else here */
+#if NeedWidePrototypes
 extern KeySym XKeycodeToKeysym  _ANSI_ARGS_((Display *, unsigned int, int));
+#endif
 extern KeySym XStringToKeysym  _ANSI_ARGS_((const char *));
 extern VisualID XVisualIDFromVisual  _ANSI_ARGS_((Visual *));
 extern Window XRootWindow  _ANSI_ARGS_((Display *, int));
