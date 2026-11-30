@@ -208,18 +208,6 @@ if (try_compile("config/regexp511.c",  ["-I$Config{'archlibexp'}/CORE"], undef, 
   $define{'USE_REGEXP_511'} = 1; # REGEXP in perl 5.11.x
  }
 
-if (try_compile("config/signedchar.c"))
- {
-  $define{'ANSI_SIGNED_CHAR'} = 1;
- }
-else
- {
-  if (try_run("config/unsigned.c"))
-   {
-    $define{'CHAR_UNSIGNED'} = 1;
-   }
- }
-
 if (!try_compile("config/Ksprintf.c") &&
      try_compile("-DSPRINTF_RETURN_CHAR config/Ksprintf.c"))
  {
