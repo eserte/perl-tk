@@ -1113,7 +1113,7 @@ int flags;
 #endif
 
 static Signal_t handle_signal _((int sig));
-static Signal_t (*old_handler) _((int sig)) = NULL;
+static Sighandler_t old_handler = NULL;
 static char seen[NSIG];
 
 Tcl_AsyncHandler async[NSIG];
